@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="matrix" data-mode="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Personal Portfolio Assistant</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'primary': ({ opacityValue }) => `hsl(var(--color-primary) / ${opacityValue ?? 1})`,
+            'secondary': ({ opacityValue }) => `hsl(var(--color-secondary) / ${opacityValue ?? 1})`,
+            'accent': ({ opacityValue }) => `hsl(var(--color-accent) / ${opacityValue ?? 1})`,
+            'gradient-start': ({ opacityValue }) => `hsl(var(--color-gradient-start) / ${opacityValue ?? 1})`,
+            'gradient-end': ({ opacityValue }) => `hsl(var(--color-gradient-end) / ${opacityValue ?? 1})`,
+            'background': ({ opacityValue }) => `hsl(var(--color-background) / ${opacityValue ?? 1})`,
+            'text-main': ({ opacityValue }) => `hsl(var(--color-text-main) / ${opacityValue ?? 1})`,
+            'surface-mid': ({ opacityValue }) => `hsl(var(--color-surface-mid) / ${opacityValue ?? 1})`,
+            'surface-light': ({ opacityValue }) => `hsl(var(--color-surface-light) / ${opacityValue ?? 1})`,
+          }
+        }
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Theme Variables -->
+  <style>
+
+    /* 🟩 THEME 1 — DEEP MATRIX AI (GREEN - DEFAULT) */
+    [data-theme="matrix"][data-mode="dark"] {
+      --color-primary: 120 61% 50%;      /* #32CD32 */
+      --color-secondary: 330 100% 71%;   /* #FF69B4 */
+      --color-accent: 322 79% 43%;       /* #C71585 */
+      --color-gradient-start: 330 100% 71%;
+      --color-gradient-end: 282 59% 65%;
+      --color-background: 180 65% 11%;    
+      --color-text-main: 120 93% 79%;     
+      --color-surface-mid: 180 33% 19%;    
+      --color-surface-light: 180 44% 15%;
+    }
+
+    /* 🟣 THEME 2 — COSMIC SUNSET (BLUE / PURPLE) */
+    [data-theme="cosmic"][data-mode="dark"] {
+      --color-primary: 285 100% 50%;    
+      --color-secondary: 282 59% 65%;    
+      --color-accent: 282 61% 50%;       
+      --color-gradient-start: 282 59% 65%;
+      --color-gradient-end: 271 76% 53%;  
+      --color-background: 240 67% 10%;    
+      --color-text-main: 240 33% 94%;     
+      --color-surface-mid: 240 35% 19%;    
+      --color-surface-light: 240 33% 25%; 
+    }
+
+    /* 🟧 THEME 3 — AURORA FIRE (ORANGE / ROYAL BLUE) */
+    [data-theme="aurora"][data-mode="dark"] {
+      --color-primary: 33 100% 50%;       
+      --color-secondary: 16 100% 50%;      
+      --color-accent: 39 100% 50%;        
+      --color-gradient-start: 16 100% 50%;  
+      --color-gradient-end: 348 83% 47%;  
+      --color-background: 0 0% 10%;       
+      --color-text-main: 25 100% 86%;     
+      --color-surface-mid: 0 0% 16%;       
+      --color-surface-light: 0 0% 20%;    
+    }
+
+
+
+    /* 🌅 LIGHT THEMES — ORDER MATCHES DARK THEMES */
+
+    /* Matrix Light */
+    [data-theme="matrix"][data-mode="light"] {
+        --color-primary: 158 80% 45%;
+        --color-secondary: 220 90% 55%;
+        --color-accent: 328 90% 50%;
+        --color-gradient-start: 220 100% 50%;
+        --color-gradient-end: 158 100% 50%;
+        --color-background: 0 0% 99%;
+        --color-text-main: 0 0% 2%;
+        --color-surface-mid: 0 0% 100%;
+        --color-surface-light: 0 0% 96%;
+    }
+
+    /* Cosmic Light */
+    [data-theme="cosmic"][data-mode="light"] {
+        --color-primary: 25 90% 50%;
+        --color-secondary: 325 75% 55%;
+        --color-accent: 258 85% 60%;
+        --color-gradient-start: 325 81% 60%;
+        --color-gradient-end: 25 95% 53%;
+        --color-background: 0 0% 98%;
+        --color-text-main: 0 0% 4%;
+        --color-surface-mid: 0 0% 100%;
+        --color-surface-light: 0 0% 95%;
+    }
+
+    /* Aurora Light */
+    [data-theme="aurora"][data-mode="light"] {
+        --color-primary: 239 70% 58%;
+        --color-secondary: 174 70% 35%;
+        --color-accent: 336 80% 65%;
+        --color-gradient-start: 174 79% 40%;
+        --color-gradient-end: 239 80% 66%;
+        --color-background: 222 47% 98%;
+        --color-text-main: 222 47% 11%;
+        --color-surface-mid: 0 0% 100%;
+        --color-surface-light: 220 20% 94%;
+    }
+
+
+    /* Subtle Noise Texture */
+    body {
+        position: relative;
+    }
+    body::after {
+        animation: grain 8s steps(10) infinite;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 1024 1024' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.25' numOctaves='1' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        content: "";
+        height: 300%;
+        left: -50%;
+        opacity: 0.08;
+        position: fixed;
+        top: -100%;
+        width: 300%;
+        z-index: 0;
+        pointer-events: none;
+    }
+    @keyframes grain {
+      0%, 100% { transform:translate(0, 0) }
+      10% { transform:translate(-5%, -10%) }
+      20% { transform:translate(-15%, 5%) }
+      30% { transform:translate(7%, -25%) }
+      40% { transform:translate(-5%, 25%) }
+      50% { transform:translate(-15%, 10%) }
+      60% { transform:translate(15%, 0%) }
+      70% { transform:translate(0%, 15%) }
+      80% { transform:translate(3%, 35%) }
+      90% { transform:translate(-10%, 10%) }
+    }
+    #root {
+      position: relative;
+      z-index: 1;
+    }
+
+  </style>
+
+  <!-- Import Map -->
+  <script type="importmap">
+  {
+    "imports": {
+      "@google/genai": "https://aistudiocdn.com/@google/genai@^1.29.1",
+      "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+      "react/": "https://aistudiocdn.com/react@^19.2.0/",
+      "react": "https://aistudiocdn.com/react@^19.2.0",
+      "@supabase/supabase-js": "https://aistudiocdn.com/@supabase/supabase-js@^2.45.0",
+      "react-icons/fa6": "https://esm.sh/react-icons@5.2.1/fa6",
+      "react-icons/io": "https://esm.sh/react-icons@5.2.1/io",
+      "react-icons/fi": "https://esm.sh/react-icons@5.2.1/fi",
+      "jspdf": "https://esm.sh/jspdf@2.5.1",
+      "jspdf-autotable": "https://esm.sh/jspdf-autotable@3.8.2",
+      "react-icons/": "https://aistudiocdn.com/react-icons@^5.5.0/"
+    }
+  }
+  </script>
+</head>
+
+<body class="bg-background text-text-main min-h-screen">
+  <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>

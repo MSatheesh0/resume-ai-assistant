@@ -1,0 +1,7 @@
+{
+  "name": "AI Personal Portfolio Assistant",
+  "description": "An AI-powered personal portfolio assistant that analyzes your resume, skills, and projects to answer questions from recruiters and provide professional insights. Upload your documents, and let the AI act as your career advisor.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}

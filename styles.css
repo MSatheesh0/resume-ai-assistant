@@ -1,0 +1,88 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: hsl(var(--color-background));
+  color: hsl(var(--color-text-main));
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 300ms ease-in-out, color 300ms ease-in-out;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--color-surface-mid));
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: hsl(var(--color-primary));
+  border-radius: 10px;
+  border: 2px solid hsl(var(--color-surface-mid));
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: hsl(var(--color-secondary));
+}
+
+/* Animation for message bubbles */
+@keyframes bubbleIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.chat-bubble-animate {
+  animation: bubbleIn 0.4s ease-out forwards;
+}
+
+.prose-styles p,
+.prose-styles ul,
+.prose-styles li {
+    color: hsl(var(--color-text-main));
+}
+
+.prose-styles strong {
+    color: hsl(var(--color-primary));
+}
+
+/* Typing Indicator Animation */
+.typing-bubble {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: hsl(var(--color-primary));
+  animation: bounce 1.4s infinite ease-in-out both;
+}
+
+.dot:nth-child(1) {
+  animation-delay: -0.32s;
+}
+
+.dot:nth-child(2) {
+  animation-delay: -0.16s;
+}
+
+@keyframes bounce {
+  0%, 80%, 100% {
+    transform: scale(0);
+  }
+  40% {
+    transform: scale(1.0);
+  }
+}
